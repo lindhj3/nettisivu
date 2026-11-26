@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>good boys – VEACE</title>
+<meta name="description" content="good boysin uusi levy VEACE on nyt kuunneltavissa kaikilla suoratoistopalveluilla.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+
+<meta property="og:type" content="music.album">
+<meta property="og:title" content="good boys – VEACE">
+<meta property="og:description" content="Albumi ulkona nyt! Kuuntele VEACE Spotifyssa, Apple Musicissa, Tidalissa ja YouTube Musicissa.">
+<meta property="og:url" content="https://goodboys.life/veace/">
+<meta property="og:image" content="https://goodboys.life/veace/assets/veace-cover-1200.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<style>
+  /*
+    All sizes are plain numbers in "design pixels", tuned by eye.
+    A size N becomes N × --w / --rw real pixels (--h / --rh for the vertical gaps):
+    --w is how wide the reference screen would be drawn here, --rw its design width.
+    (Multiply first, divide last: Firefox rounds tiny units, which shrank everything.)
+    So each screen gets the same picture, just scaled:
+      upright phone   values for an iPhone SE (375×539); scales with the screen
+      phone sideways  same values, text edge to edge, buttons in one row
+      desktop         values for 1260×577 at real size; shrinks on short windows
+  */
+  :root {
+    /* upright phone */
+    --w: min(100vw, calc(100dvh * 375 / 539));  --rw: 375;
+    --h: 100dvh;                                 --rh: 539;
+    --pad-top: 13;
+    --text-w: 346;
+    --text-size: 14;
+    --gap-1: 63;        /* text → cover */
+    --cover: 137;
+    --veace-size: 31;
+    --veace-gap: 22;    /* VEACE → cover */
+    --gap-2: 67;        /* cover → buttons */
+    --btn-w: 110;
+    --btn-h: 32;
+    --btn-gap: 7;
+    --btn-text: 14;
+    --btn-cols: 2;      /* 2×2 grid */
+  }
+  @media (min-width: 760px) and (min-height: 501px) {
+    :root {
+      /* desktop */
+      --w: min(1260px, calc(100dvh * 1260 / 577));  --rw: 1260;
+      --h: var(--w);                                 --rh: 1260;
+      --pad-top: 23;
+      --text-w: 873;
+      --text-size: 15;
+      --gap-1: 68;
+      --cover: 184;
+      --veace-size: 39;
+      --veace-gap: 14;
+      --gap-2: 96;
+      --btn-w: 122;
+      --btn-h: 45;
+      --btn-gap: 33;
+      --btn-text: 17;
+      --btn-cols: 4;
+    }
+  }
+  @media (orientation: landscape) and (max-height: 500px) {
+    :root {
+      /* phone sideways: phone values, sized by the screen height */
+      --w: 100dvh;  --rw: 400;
+      --h: 100dvh;  --rh: 400;
+      --btn-cols: 4;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #fff;
+    color: #000;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif;
+    overflow: hidden;
+  }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: calc(var(--pad-top) * var(--h) / var(--rh));
+  }
+
+  .intro {
+    width: calc(var(--text-w) * var(--w) / var(--rw));
+    max-width: 100%;
+    margin: 0 0 calc(var(--gap-1) * var(--h) / var(--rh));
+    font-size: calc(var(--text-size) * var(--w) / var(--rw));
+    line-height: 1.15;
+  }
+
+  .art {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--veace-gap) * var(--w) / var(--rw));
+    margin-bottom: calc(var(--gap-2) * var(--h) / var(--rh));
+  }
+  .art picture { display: block; flex: none; }
+  .cover {
+    display: block;
+    width: calc(var(--cover) * var(--w) / var(--rw));
+    height: calc(var(--cover) * var(--w) / var(--rw));
+  }
+  .veace {
+    margin: 0;
+    font-size: calc(var(--veace-size) * var(--w) / var(--rw));
+    font-style: italic;
+    font-weight: normal;
+    line-height: 1.15;
+    writing-mode: vertical-rl;              /* reads top to bottom */
+    white-space: nowrap;
+  }
+  .veace.up { transform: rotate(180deg); }  /* reads bottom to top */
+
+  .stream {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--btn-cols), auto);
+    gap: calc(var(--btn-gap) * var(--w) / var(--rw));
+  }
+  .stream a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--btn-w) * var(--w) / var(--rw));
+    height: calc(var(--btn-h) * var(--w) / var(--rw));
+    background: #fff;
+    border: 1px solid #000;
+    box-shadow: 0 4px 4px #FFF96A;          /* the yellow glow from the fig */
+    color: #000;
+    font-size: calc(var(--btn-text) * var(--w) / var(--rw));
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .stream a:hover,
+  .stream a:focus-visible { text-decoration: underline; }
+  .stream a:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+
+  @media (orientation: landscape) and (max-height: 500px) {
+    .intro { width: calc(100vw - 30 * var(--w) / var(--rw)); }   /* phone sideways: text edge to edge */
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="intro">good boysin uusi levy VEACE on kuunneltavissa kaikilla suosituimmilla suoratoistopalveluilla sekä tidalilla aivan näillä näppäimillä. Klikkaa napista ja laita levy muistiin, sillä bassojen jytinä sekä sulosointuisten nuorten taiteilijoiden täysin uudenlainen hytinä tuovat sinut ja lähimmäisesi äimän käelle.<br>
+  musiikillisesti kokonaisuus edustaa heille jotain täysin uutta, ja et varmasti halua missata sitä. good boys ylpeänä esittää VEACE</p>
+
+  <div class="art">
+    <p class="veace up" aria-hidden="true">VEACE</p>
+    <picture>
+      <source srcset="assets/veace-cover-1200.webp" type="image/webp">
+      <img class="cover" src="assets/veace-cover-1200.jpg" width="1200" height="1200" alt="VEACE-albumin kansi: keltainen ja valkoinen tähti sekä violetit valokeilat tummalla taustalla">
+    </picture>
+    <p class="veace" aria-hidden="true">VEACE</p>
+  </div>
+
+  <!-- ====================================================================
+       STREAMING LINKS — replace each href="#TODO-..." with the real album URL
+       ==================================================================== -->
+  <ul class="stream">
+    <li><a href="https://open.spotify.com/album/1JywUGge7xEMM5BuSR9Nv6" rel="noopener">Spotify</a></li>
+    <li><a href="#TODO-apple-music" rel="noopener">Apple Music</a></li>
+    <li><a href="#TODO-tidal" rel="noopener">Tidal</a></li>
+    <li><a href="#TODO-youtube-music" rel="noopener">Youtube Music</a></li>
+  </ul>
+</main>
+
+
+<!-- TUNING PANEL: only loads when the address ends in ?tune. Remove before launch. -->
+<script>
+  if (/[?&]tune\b/.test(location.search)) {
+    var s = document.createElement('script');
+    s.src = 'tune.js?v=' + Date.now();      // always fetch the latest panel
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
