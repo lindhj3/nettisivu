@@ -1,6 +1,3 @@
-// Tuning panel for goodboys.life — loaded only with ?tune in the address.
-// Drag the sliders, then press "Kopioi arvot" and paste the result to Claude.
-// Values are "design pixels": the page scales them to the screen.
 (function () {
   var root = document.documentElement;
   function layout() {

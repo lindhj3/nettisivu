@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>good boys – VEACE</title>
-<meta name="description" content="good boysin uusi levy VEACE on nyt kuunneltavissa kaikilla suoratoistopalveluilla.">
+<title>VEACE, good boys</title>
+<meta name="description" content="good boysin uusin albumi VEACE on nyt kuunneltava">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 
 <meta property="og:type" content="music.album">
-<meta property="og:title" content="good boys – VEACE">
-<meta property="og:description" content="Albumi ulkona nyt! Kuuntele VEACE Spotifyssa, Apple Musicissa, Tidalissa ja YouTube Musicissa.">
+<meta property="og:title" content="VEACE, good boys">
+<meta property="og:description" content="good boysin uusin albumi VEACE on nyt kuunneltava!">
 <meta property="og:url" content="https://goodboys.life/veace/">
 <meta property="og:image" content="https://goodboys.life/veace/assets/veace-cover-1200.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,39 +21,31 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
 <style>
-  /*
-    All sizes are plain numbers in "design pixels", tuned by eye.
-    A size N becomes N × --w / --rw real pixels (--h / --rh for the vertical gaps):
-    --w is how wide the reference screen would be drawn here, --rw its design width.
-    (Multiply first, divide last: Firefox rounds tiny units, which shrank everything.)
-    So each screen gets the same picture, just scaled:
-      upright phone   values for an iPhone SE (375×539); scales with the screen
-      phone sideways  same values, text edge to edge, buttons in one row
-      desktop         values for 1260×577 at real size; shrinks on short windows
-  */
   :root {
-    /* upright phone */
-    --w: min(100vw, calc(100dvh * 375 / 539));  --rw: 375;
-    --h: 100dvh;                                 --rh: 539;
+    --w: min(100vw, calc(100dvh * 375 / 539));
+    --rw: 375;
+    --h: 100dvh;
+    --rh: 539;
     --pad-top: 13;
     --text-w: 346;
     --text-size: 14;
-    --gap-1: 63;        /* text → cover */
+    --gap-1: 63;
     --cover: 137;
     --veace-size: 31;
-    --veace-gap: 22;    /* VEACE → cover */
-    --gap-2: 67;        /* cover → buttons */
+    --veace-gap: 22;
+    --gap-2: 67;
     --btn-w: 110;
     --btn-h: 32;
     --btn-gap: 7;
     --btn-text: 14;
-    --btn-cols: 2;      /* 2×2 grid */
+    --btn-cols: 2;
   }
   @media (min-width: 760px) and (min-height: 501px) {
     :root {
-      /* desktop */
-      --w: min(1260px, calc(100dvh * 1260 / 577));  --rw: 1260;
-      --h: var(--w);                                 --rh: 1260;
+      --w: min(1260px, calc(100dvh * 1260 / 577));
+      --rw: 1260;
+      --h: var(--w);
+      --rh: 1260;
       --pad-top: 23;
       --text-w: 873;
       --text-size: 15;
@@ -71,9 +63,10 @@
   }
   @media (orientation: landscape) and (max-height: 500px) {
     :root {
-      /* phone sideways: phone values, sized by the screen height */
-      --w: 100dvh;  --rw: 400;
-      --h: 100dvh;  --rh: 400;
+      --w: 100dvh;
+      --rw: 400;
+      --h: 100dvh;
+      --rh: 400;
       --btn-cols: 4;
     }
   }
@@ -125,10 +118,10 @@
     font-style: italic;
     font-weight: normal;
     line-height: 1.15;
-    writing-mode: vertical-rl;              /* reads top to bottom */
+    writing-mode: vertical-rl;
     white-space: nowrap;
   }
-  .veace.up { transform: rotate(180deg); }  /* reads bottom to top */
+  .veace.up { transform: rotate(180deg); }
 
   .stream {
     list-style: none;
@@ -146,7 +139,7 @@
     height: calc(var(--btn-h) * var(--w) / var(--rw));
     background: #fff;
     border: 1px solid #000;
-    box-shadow: 0 4px 4px #FFF96A;          /* the yellow glow from the fig */
+    box-shadow: 0 4px 4px #fff96a;
     color: #000;
     font-size: calc(var(--btn-text) * var(--w) / var(--rw));
     white-space: nowrap;
@@ -157,7 +150,7 @@
   .stream a:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
 
   @media (orientation: landscape) and (max-height: 500px) {
-    .intro { width: calc(100vw - 30 * var(--w) / var(--rw)); }   /* phone sideways: text edge to edge */
+    .intro { width: calc(100vw - 30 * var(--w) / var(--rw)); }
   }
 </style>
 </head>
@@ -175,23 +168,18 @@
     <p class="veace" aria-hidden="true">VEACE</p>
   </div>
 
-  <!-- ====================================================================
-       STREAMING LINKS — replace each href="#TODO-..." with the real album URL
-       ==================================================================== -->
   <ul class="stream">
     <li><a href="https://open.spotify.com/album/1JywUGge7xEMM5BuSR9Nv6" rel="noopener">Spotify</a></li>
-    <li><a href="#TODO-apple-music" rel="noopener">Apple Music</a></li>
-    <li><a href="#TODO-tidal" rel="noopener">Tidal</a></li>
-    <li><a href="#TODO-youtube-music" rel="noopener">Youtube Music</a></li>
+    <li><a href="#" rel="noopener">Apple Music</a></li>
+    <li><a href="#" rel="noopener">Tidal</a></li>
+    <li><a href="#" rel="noopener">Youtube Music</a></li>
   </ul>
 </main>
 
-
-<!-- TUNING PANEL: only loads when the address ends in ?tune. Remove before launch. -->
 <script>
   if (/[?&]tune\b/.test(location.search)) {
     var s = document.createElement('script');
-    s.src = 'tune.js?v=' + Date.now();      // always fetch the latest panel
+    s.src = 'tune.js?v=' + Date.now();
     document.body.appendChild(s);
   }
 </script>
